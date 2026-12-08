@@ -1,22 +1,22 @@
 # Proyecto-Final-Analisis-Exploratorio-de-Datos-EDA-con-PostgreSQL
 
 **Descripción del Problema de Negocio**
-Una empresa dedicada a la comercialización de productos tecnológicos desea comprender mejor el comportamiento de compra de sus clientes. Mediante este proyecto realizaré un análisis exploratorio de datos utilizando PostgreSQL para identificar patrones de consumo, detectar oportunidades de mejora y generar información útil para la toma de decisiones estratégicas.
+Una empresa dedicada a la comercialización de productos tecnológicos busca comprender mejor el comportamiento de compra de sus clientes. Para ello desarrollé un análisis exploratorio de datos utilizando PostgreSQL con el objetivo de identificar patrones de consumo, clientes de alto valor, tendencias de ventas y oportunidades de mejora que permitan apoyar la toma de decisiones comerciales.
 
 **Objetivo del Proyecto**
-A través de este proyecto:
+Este proyecto tuvo como objetivo:
 
---Crearé una base de datos relacional en PostgreSQL.
---Organizaré la información mediante tablas relacionadas.
---Limpiaré los datos identificando valores nulos en columnas críticas.
---Realizaré consultas analíticas utilizando JOIN, GROUP BY, SUM, CASE y funciones de ventana.
---Interpretaré los resultados obtenidos para generar conclusiones orientadas al negocio.
+--Crear una base de datos relacional en PostgreSQL.
+--Organizar la información mediante tablas relacionadas.
+--Limpiar los datos identificando valores nulos en columnas críticas.
+--Realizar consultas analíticas utilizando JOIN, GROUP BY, SUM, CASE y funciones de ventana.
+--Interpretar los resultados obtenidos para generar conclusiones orientadas al negocio.
 
 **Estructura de la Base de Datos**
-Trabajaré con las siguientes tablas:
+El proyecto trabaja con las siguientes tablas:
 
 **Tabla: clientes**
-Almacenaré información básica de los clientes.
+Almacena información básica de los clientes.
 
 Campos principales:
 --cliente_id
@@ -24,7 +24,7 @@ Campos principales:
 --ciudad
 
 **Tabla: productos**
-Almacenaré información de los productos disponibles.
+Almacena información de los productos disponibles.
 
 Campos principales:
 --producto_id
@@ -33,7 +33,7 @@ Campos principales:
 --precio
 
 **Tabla: pedidos**
-Registraré las compras realizadas por cada cliente.
+Registra las compras realizadas por los clientes.
 
 Campos principales:
 --pedido_id
@@ -42,123 +42,134 @@ Campos principales:
 --fecha_pedido
 --cantidad
 
-
 **Etapa de Limpieza de Datos**
-Antes de realizar el análisis:
+Antes de realizar el análisis identifiqué la existencia de valores nulos en la columna precio.
 
---Identificaré valores nulos en columnas críticas.
---Aplicaré COALESCE para gestionar precios faltantes.
---Verificaré la consistencia de los tipos de datos.
---Confirmaré que las fechas utilicen el tipo DATE.
---Confirmaré que los precios utilicen el tipo NUMERIC.
+Para evitar errores en los cálculos apliqué:
 
-Ejemplo aplicado:
+--COALESCE(precio,0)
 
-COALESCE(precio,0)
-Esta etapa me permitirá evitar errores durante los cálculos de ventas y gastos, garantizando resultados más consistentes y confiables.
+Además, verigiqué el uso correcto de los tipos de datos:
 
-**Análisis que Realizaré**
+--DATE para fechas.
+--NUMERIC(10,2) para precios.
+--INTEGER para cantidades.
+
+Esta etapa permitió garantizar resultados consistentes durante el análisis.
+
+**Consultas Realizadas**
+
 1. Top 5 Clientes por Gasto Total
-Calcularé el gasto total de cada cliente para identificar a los compradores más importantes para la empresa.
+Se calculó el gasto total realizado por cada cliente mediante JOIN, GROUP BY y SUM.
 
-Herramientas utilizadas:
---JOIN
---GROUP BY
---SUM
+**Objetivo de negocio:**
+
+Identificar a los clientes más valiosos para desarrollar estrategias de fidelización y retención.
 
 2. Ventas Totales por Mes
-Analizaré el comportamiento de las ventas a lo largo del tiempo para identificar tendencias comerciales.
+Se analizaron las ventas agrupadas por mes utilizando DATE_TRUNC().
 
-Herramientas utilizadas:
---DATE_TRUNC
---SUM
---GROUP BY
+**Objetivo de negocio:**
+
+Detectar períodos de alta y baja actividad comercial para mejorar la planificación de ventas e inventario.
 
 3. Tres Productos Menos Vendidos
-Identificaré los productos con menor volumen de ventas para detectar posibles oportunidades de mejora, promociones o cambios en la estrategia comercial.
+Se identificaron los productos con menor volumen de ventas.
 
-Herramientas utilizadas:
---JOIN
---SUM
---ORDER BY
+**Objetivo de negocio:**
+
+Detectar productos con bajo desempeño que podrían requerir promociones o estrategias comerciales específicas.
 
 4. Ranking de Productos por Categoría
-Aplicaré una función de ventana para clasificar los productos según su nivel de ventas dentro de cada categoría.
+Se utilizó la función de ventana RANK() para clasificar los productos según sus ventas dentro de cada categoría.
 
-Herramienta utilizada:
---RANK()
+**Objetivo de negocio:**
+
+Comparar el desempeño de productos similares e identificar líderes de venta dentro de cada segmento.
 
 5. Segmentación de Clientes
-Clasificaré a los clientes según su gasto total utilizando reglas de negocio definidas mediante CASE.
+Se utilizó CASE para clasificar clientes según su nivel de gasto.
 
-Herramienta utilizada:
---CASE
+**Objetivo de negocio:**
 
+Crear segmentos de clientes que permitan campañas comerciales más efectivas.
 
-**Hallazgos Esperados**
-Mediante este análisis buscaré:
+**Hallazgos Principales**
 
---Identificar a los clientes con mayor contribución económica.
---Detectar períodos de mayor actividad comercial.
---Reconocer productos con bajo desempeño de ventas.
---Comparar el rendimiento de productos dentro de una misma categoría.
---Segmentar clientes para futuras estrategias de marketing y fidelización.
+--Top Clientes por Gasto
+Alexandra Ruiz registró el mayor gasto total aproximado con $23,200, seguida por Alejandro Díaz con alrededor de $20,200.
 
+**Interpretación**
+Estos clientes representan el segmento de mayor valor económico para la empresa. Su comportamiento de compra indica una oportunidad para implementar programas de fidelización, beneficios exclusivos y campañas personalizadas orientadas a incrementar su permanencia y frecuencia de compra.
 
-**Interpretación de Resultados**
+--Tendencia Temporal de Ventas
+Las mayores ventas se concentraron durante los primeros meses analizados, especialmente en enero y febrero.
 
-Con base en los análisis realizados, esperaré identificar qué clientes generan mayores ingresos para la empresa y cuáles podrían considerarse clientes estratégicos para futuras acciones de fidelización.
+**Interpretación**
+La demanda estuvo impulsada principalmente por la venta de laptops, producto que generó una contribución significativa a la facturación total. Este comportamiento permite identificar productos clave para la generación de ingresos.
 
-Asimismo, analizaré la evolución mensual de las ventas para detectar posibles patrones de comportamiento y periodos con mayor actividad comercial, permitiendo comprender mejor la dinámica del negocio.
+--Análisis de Productos
+El Mouse registró el mayor volumen de ventas en unidades, mientras que Laptop y Teclado mostraron una menor rotación.
 
-La identificación de productos con bajas ventas permitirá proponer acciones correctivas, como promociones específicas, revisión de precios o ajustes en la estrategia de comercialización.
+**Interpretación**
+Los productos con mayor volumen de ventas no necesariamente son los que generan más ingresos. Aunque las laptops presentan una menor rotación, su precio elevado produce un impacto considerable en la facturación total.
 
-Por otro lado, el ranking de productos dentro de cada categoría facilitará la comparación entre productos similares, ayudando a identificar cuáles presentan un mejor desempeño comercial.
+--Ranking por Categoría
+La función RANK() permitió identificar el posicionamiento de cada producto dentro de su categoría.
 
-Finalmente, la segmentación de clientes según su nivel de gasto permitirá diseñar estrategias de marketing más efectivas, enfocadas en las necesidades y características de cada grupo de clientes.
+**Interpretación**
+Esta información permite priorizar productos líderes y detectar oportunidades de mejora para aquellos con menor participación dentro de su segmento.
+
+--Segmentación de Clientes
+Los clientes fueron clasificados en categorías Premium, Frecuentes y Regulares según su gasto acumulado.
+
+**Interpretación**
+La segmentación facilita la creación de campañas diferenciadas, permitiendo asignar recursos de marketing de forma más eficiente.
 
 **Conclusiones de Negocio**
+El análisis permitió identificar que Alexandra Ruiz y Alejandro Díaz son los clientes con mayor contribución económica para la empresa.
 
-A través de este proyecto demostraré cómo los datos pueden transformarse en información útil para la toma de decisiones.
+Así mismo, se observó que las laptops generan una parte importante de los ingresos totales, aun cuando otros productos presentan una mayor cantidad de unidades vendidas.
 
-Los análisis realizados permitirán identificar oportunidades para fortalecer la relación con los clientes más valiosos, optimizar la gestión de productos con menor demanda y comprender mejor las tendencias de ventas a lo largo del tiempo.
+Por otra parte, el Mouse mostró una alta rotación, lo que sugiere una oportunidad para implementar estrategias de venta cruzada junto con productos de mayor valor como la Laptop y el Monitor.
 
-Asimismo, la aplicación de técnicas de limpieza de datos y consultas avanzadas en PostgreSQL contribuirá a generar información más precisa y confiable para apoyar estrategias comerciales futuras.
+Como **recomendación estratégica**, la empresa podría implementar un programa VIP para clientes con gastos superiores a $20,000 y diseñar promociones combinadas entre productos de alta rotación y productos de mayor margen de ganancia.
+
+Estos resultados demuestran cómo PostgreSQL puede utilizarse para transformar datos operativos en información accionable que apoye la toma de decisiones comerciales.
 
 **Instrucciones para Ejecutar el Proyecto**
 
---Paso 1
+Paso 1
 Crear la base de datos:
+
 CREATE DATABASE capstone_project;
 
---Paso 2
+Paso 2
 Ejecutar el archivo:
+
 estructura.sql
-para crear las tablas e insertar los datos iniciales.
+para crear las tablas e insertar los datos.
 
---Paso 3
+Paso 3
 Ejecutar el archivo:
-analisis.sql
-para realizar las consultas analíticas.
 
---Paso 4
+analisis.sql
+para ejecutar las consultas analíticas.
+
+Paso 4
 Revisar los resultados obtenidos en PostgreSQL o DBeaver.
 
 **Tecnologías Utilizadas**
-PostgreSQL
-DBeaver
-SQL
-GitHub
+--PostgreSQL
+--DBeaver
+--SQL
+--GitHub
 
 **Archivos del Repositorio**
-El repositorio incluiye:
+--estructura.sql
+--analisis.sql
+--README.md
 
-estructura.sql
-analisis.sql
-README.md
-
-
-Estos archivos permitirán reproducir completamente el proyecto y comprender tanto la estructura de la base de datos como los análisis realizados.
 
 **Autor**
 Nombre: María Bastida
